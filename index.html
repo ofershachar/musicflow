@@ -136,7 +136,7 @@ html,body{height:100%;background:#121212;color:#fff;font-family:-apple-system,Bl
   <div class="fp-top">
     <button class="fp-close-btn" onclick="closeFP()">⌄</button>
     <div class="fp-label">מתנגן עכשיו</div>
-    <div style="width:44px"></div>
+    <button class="fp-close-btn" onclick="closeFP();setTab(0)" style="font-size:14px;color:#b3b3b3">🔍 חיפוש</button>
   </div>
   <div class="fp-art"><div class="fp-cover" id="fpcov">🎵</div></div>
   <div class="fp-meta">
@@ -339,11 +339,33 @@ function next(){
 function toggleShuffle(){ isShuffle=!isShuffle; document.getElementById('bshuf').classList.toggle('on',isShuffle); }
 function toggleRepeat(){ isRepeat=!isRepeat; document.getElementById('brep').classList.toggle('on',isRepeat); }
 function toggleLike(){
-  if(!tracks[curI]) return;
-  var t = tracks[curI];
+  var list = tab===1 ? favs : tracks;
+  var t = list[curI];
+  if(!t) return;
   var fi = favs.findIndex(function(f){return f.id===t.id});
-  if(fi>=0){ favs.splice(fi,1); document.getElementById('fplike').textContent='🤍'; }
-  else{ favs.push(t); document.getElementById('fplike').textContent='❤️'; }
+  if(fi>=0){
+    favs.splice(fi,1);
+    document.getElementById('fplike').textContent='🤍';
+    showToast('הוסר מהמועדפים');
+  } else {
+    favs.push(JSON.parse(JSON.stringify(t)));
+    document.getElementById('fplike').textContent='❤️';
+    showToast('נוסף למועדפים ❤️');
+  }
+}
+
+function showToast(msg){
+  var t=document.getElementById('toast');
+  if(!t){
+    t=document.createElement('div');
+    t.id='toast';
+    t.style.cssText='position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:#1DB954;color:#000;font-size:13px;font-weight:700;padding:8px 18px;border-radius:20px;z-index:999;transition:opacity .3s;white-space:nowrap';
+    document.body.appendChild(t);
+  }
+  t.textContent=msg;
+  t.style.opacity='1';
+  clearTimeout(t._timer);
+  t._timer=setTimeout(function(){t.style.opacity='0'},2000);
 }
 
 function renderList(){
