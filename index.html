@@ -12,87 +12,103 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#121212;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden}
-.app{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#121212;overflow:hidden}
-.header{display:flex;align-items:center;justify-content:space-between;padding:48px 20px 12px;background:linear-gradient(180deg,#1a3a2a 0%,#121212 100%);flex-shrink:0}
-.logo{font-size:22px;font-weight:700;color:#1DB954;display:flex;align-items:center;gap:8px}
-.icon-btn{background:none;border:none;color:#b3b3b3;font-size:22px;cursor:pointer;padding:6px;display:flex;align-items:center}
-.icon-btn.active{color:#1DB954}
-.tabs{display:flex;padding:0 20px;gap:8px;flex-shrink:0;margin-bottom:8px;overflow-x:auto}
-.tabs::-webkit-scrollbar{display:none}
-.tab{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:rgba(255,255,255,0.08);color:#b3b3b3;white-space:nowrap;flex-shrink:0}
-.tab.active{background:#fff;color:#000}
-.track-list{flex:1;overflow-y:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
-.track-list::-webkit-scrollbar{display:none}
-.track-item{display:flex;align-items:center;gap:12px;padding:10px 20px;cursor:pointer}
-.track-item:active{background:rgba(255,255,255,0.06)}
-.track-item.active{background:rgba(29,185,84,0.1)}
-.track-cover{width:48px;height:48px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px}
-.track-info{flex:1;min-width:0}
-.track-name{font-size:15px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-item.active .track-name{color:#1DB954}
-.track-sub{font-size:12px;color:#b3b3b3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-dur{font-size:12px;color:#6b6b6b;flex-shrink:0}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#121212}
+.header{padding:48px 20px 16px;background:linear-gradient(180deg,#1a1a2e 0%,#121212 100%);flex-shrink:0}
+.logo{font-size:22px;font-weight:700;color:#1DB954;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.search-box{display:flex;gap:8px;align-items:center}
+.search-input{flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:24px;padding:10px 16px;color:#fff;font-size:15px;outline:none}
+.search-input::placeholder{color:#666}
+.search-input:focus{border-color:#1DB954;background:rgba(255,255,255,0.15)}
+.search-btn{background:#1DB954;border:none;border-radius:50%;width:40px;height:40px;color:#000;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.content::-webkit-scrollbar{display:none}
+.section-title{font-size:16px;font-weight:700;padding:16px 20px 8px;color:#fff}
+.result-item{display:flex;align-items:center;gap:12px;padding:10px 20px;cursor:pointer;transition:background 0.1s}
+.result-item:active{background:rgba(255,255,255,0.06)}
+.result-item.active{background:rgba(29,185,84,0.12)}
+.result-thumb{width:52px;height:52px;border-radius:6px;object-fit:cover;flex-shrink:0;background:#333}
+.result-info{flex:1;min-width:0}
+.result-name{font-size:14px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result-item.active .result-name{color:#1DB954}
+.result-ch{font-size:12px;color:#b3b3b3;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result-dur{font-size:12px;color:#6b6b6b;flex-shrink:0}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:200px;color:#555;gap:12px}
+.empty-icon{font-size:48px}
+.empty-text{font-size:14px}
+.loading{display:flex;align-items:center;justify-content:center;height:120px;gap:8px}
+.dot-loader span{width:8px;height:8px;background:#1DB954;border-radius:50%;display:inline-block;margin:0 3px;animation:dl 0.8s ease infinite}
+.dot-loader span:nth-child(2){animation-delay:0.15s}
+.dot-loader span:nth-child(3){animation-delay:0.3s}
+@keyframes dl{0%,100%{transform:scale(0.6);opacity:0.4}50%{transform:scale(1);opacity:1}}
 .now-playing{flex-shrink:0;background:#181818;border-top:1px solid rgba(255,255,255,0.1)}
 .mini-progress{height:2px;background:#333}
-.mini-progress-fill{height:100%;background:#1DB954;width:0%;transition:width 1s linear}
+.mini-prog-fill{height:100%;background:#1DB954;width:0%;transition:width 0.5s linear}
 .mini-player{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer}
-.mini-cover{width:40px;height:40px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:#333}
+.mini-thumb{width:40px;height:40px;border-radius:6px;flex-shrink:0;background:#333;object-fit:cover}
 .mini-text{flex:1;min-width:0}
 .mini-name{font-size:14px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-artist{font-size:12px;color:#b3b3b3}
+.mini-ch{font-size:12px;color:#b3b3b3}
 .mini-controls{display:flex;gap:4px;align-items:center}
-.mini-btn{background:none;border:none;color:#fff;font-size:28px;cursor:pointer;padding:4px;display:flex;align-items:center;line-height:1}
-.bottom-nav{display:flex;background:#181818;border-top:1px solid rgba(255,255,255,0.08);padding:8px 0 20px}
+.mini-btn{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;padding:6px;line-height:1}
+.bottom-nav{display:flex;background:#181818;border-top:1px solid rgba(255,255,255,0.08);padding:8px 0 20px;flex-shrink:0}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer;color:#6b6b6b;font-size:10px;font-weight:500;border:none;background:none}
 .nav-item.active{color:#fff}
 .nav-item span{font-size:22px}
 .full-player{position:fixed;inset:0;background:#121212;z-index:100;display:flex;flex-direction:column;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.32,0.72,0,1);padding-top:44px}
 .full-player.open{transform:translateY(0)}
 .fp-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 0}
-.fp-title{font-size:12px;font-weight:600;color:#b3b3b3;letter-spacing:1px;text-transform:uppercase}
-.fp-close{background:none;border:none;color:#b3b3b3;font-size:28px;cursor:pointer;padding:8px;line-height:1}
-.fp-art{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
-.fp-cover{width:min(280px,70vw);height:min(280px,70vw);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:min(100px,22vw);background:#333;transition:transform 0.3s}
-.fp-cover.playing{transform:scale(1.04)}
-.fp-info{padding:0 24px 8px;display:flex;align-items:center;justify-content:space-between}
-.fp-name{font-size:22px;font-weight:700}
-.fp-artist{font-size:15px;color:#b3b3b3;margin-top:4px}
-.fp-heart{background:none;border:none;color:#b3b3b3;font-size:26px;cursor:pointer;padding:8px;line-height:1}
+.fp-subtitle{font-size:11px;font-weight:600;color:#b3b3b3;letter-spacing:1px;text-transform:uppercase}
+.fp-close{background:none;border:none;color:#b3b3b3;font-size:30px;cursor:pointer;padding:8px;line-height:1}
+.fp-art{flex:1;display:flex;align-items:center;justify-content:center;padding:16px}
+.fp-thumb{width:min(260px,68vw);height:min(260px,68vw);border-radius:12px;object-fit:cover;background:#333;transition:transform 0.3s}
+.fp-thumb.playing{transform:scale(1.04)}
+.fp-info{padding:0 24px 8px;display:flex;align-items:flex-start;justify-content:space-between}
+.fp-name{font-size:20px;font-weight:700;line-height:1.3}
+.fp-ch{font-size:14px;color:#b3b3b3;margin-top:4px}
+.fp-heart{background:none;border:none;color:#b3b3b3;font-size:26px;cursor:pointer;padding:8px;line-height:1;flex-shrink:0}
 .fp-heart.liked{color:#1DB954}
 .fp-progress{padding:8px 24px}
-.progress-bar{height:4px;background:#333;border-radius:2px;cursor:pointer;position:relative;margin-bottom:8px}
-.progress-fill{height:100%;background:#fff;border-radius:2px;width:0%;transition:width 1s linear}
-.progress-thumb{width:12px;height:12px;background:#fff;border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%);pointer-events:none}
-.time-row{display:flex;justify-content:space-between;font-size:12px;color:#6b6b6b}
-.fp-controls{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 12px}
-.fp-ctrl{background:none;border:none;color:#b3b3b3;font-size:28px;cursor:pointer;padding:10px;display:flex;align-items:center;line-height:1}
+.prog-bar{height:4px;background:#333;border-radius:2px;cursor:pointer;position:relative;margin-bottom:8px}
+.prog-fill{height:100%;background:#fff;border-radius:2px;width:0%}
+.prog-thumb{width:12px;height:12px;background:#fff;border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%);pointer-events:none;left:0%}
+.time-row{display:flex;justify-content:space-between;font-size:11px;color:#6b6b6b}
+.fp-controls{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 8px}
+.fp-ctrl{background:none;border:none;color:#b3b3b3;font-size:26px;cursor:pointer;padding:10px;line-height:1}
 .fp-ctrl.active{color:#1DB954}
-.fp-play{width:64px;height:64px;border-radius:50%;background:#fff;color:#000!important;font-size:30px;display:flex;align-items:center;justify-content:center}
-.fp-play:active{transform:scale(0.95)}
-.fp-vol{padding:0 24px 20px;display:flex;align-items:center;gap:12px}
-.vol-icon{font-size:18px;color:#6b6b6b}
+.fp-play-btn{width:62px;height:62px;border-radius:50%;background:#fff;color:#000!important;font-size:28px;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer}
+.fp-play-btn:active{transform:scale(0.95)}
+.fp-vol{padding:0 24px 16px;display:flex;align-items:center;gap:10px}
 .vol-bar{flex:1;height:4px;background:#333;border-radius:2px;cursor:pointer}
 .vol-fill{height:100%;background:#b3b3b3;border-radius:2px;width:70%}
+#yt-player{position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.queue-section{padding:8px 20px 80px}
+.queue-title{font-size:13px;font-weight:600;color:#b3b3b3;margin-bottom:8px;letter-spacing:0.5px}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="header" id="header">
+  <div class="header">
     <div class="logo">🎵 MusicFlow</div>
-    <div style="display:flex;gap:8px">
-      <button class="icon-btn" id="shuffle-btn" onclick="toggleShuffle()">🔀</button>
-      <button class="icon-btn" id="repeat-btn" onclick="toggleRepeat()">🔁</button>
+    <div class="search-box">
+      <input class="search-input" id="search-input" type="text" placeholder="חפש שיר, אמן..." onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="search-btn" onclick="doSearch()">🔍</button>
     </div>
   </div>
-  <div class="tabs" id="tabs"></div>
-  <div class="track-list" id="track-list"></div>
+
+  <div class="content" id="content">
+    <div class="empty-state">
+      <div class="empty-icon">🎶</div>
+      <div class="empty-text">חפש שיר כדי להתחיל</div>
+    </div>
+  </div>
+
   <div class="now-playing" onclick="openFP()">
-    <div class="mini-progress"><div class="mini-progress-fill" id="mini-prog"></div></div>
+    <div class="mini-progress"><div class="mini-prog-fill" id="mini-prog"></div></div>
     <div class="mini-player">
-      <div class="mini-cover" id="mini-cover">🎵</div>
+      <img class="mini-thumb" id="mini-thumb" src="" alt="">
       <div class="mini-text">
         <div class="mini-name" id="mini-name">בחר שיר</div>
-        <div class="mini-artist" id="mini-artist">—</div>
+        <div class="mini-ch" id="mini-ch">—</div>
       </div>
       <div class="mini-controls" onclick="event.stopPropagation()">
         <button class="mini-btn" onclick="prevTrack()">⏮</button>
@@ -101,231 +117,321 @@ html,body{height:100%;background:#121212;color:#fff;font-family:-apple-system,Bl
       </div>
     </div>
   </div>
+
   <div class="bottom-nav">
-    <button class="nav-item active"><span>🏠</span>דף הבית</button>
-    <button class="nav-item"><span>🔍</span>חיפוש</button>
-    <button class="nav-item"><span>📚</span>ספרייה</button>
+    <button class="nav-item active" onclick="showSearch()"><span>🔍</span>חיפוש</button>
+    <button class="nav-item" onclick="showQueue()"><span>📋</span>תור</button>
+    <button class="nav-item" onclick="showFavorites()"><span>❤️</span>מועדפים</button>
     <button class="nav-item"><span>👤</span>פרופיל</button>
   </div>
 </div>
 
+<!-- Full Player -->
 <div class="full-player" id="full-player">
   <div class="fp-header">
     <button class="fp-close" onclick="closeFP()">⌄</button>
-    <div class="fp-title">מתנגן עכשיו</div>
-    <button class="fp-close">•••</button>
+    <div class="fp-subtitle">מתנגן עכשיו</div>
+    <button class="fp-close" style="font-size:18px">•••</button>
   </div>
   <div class="fp-art">
-    <div class="fp-cover" id="fp-cover">🎵</div>
+    <img class="fp-thumb" id="fp-thumb" src="" alt="">
   </div>
   <div class="fp-info">
     <div>
       <div class="fp-name" id="fp-name">בחר שיר</div>
-      <div class="fp-artist" id="fp-artist">—</div>
+      <div class="fp-ch" id="fp-ch">—</div>
     </div>
     <button class="fp-heart" id="fp-heart" onclick="toggleLike()">🤍</button>
   </div>
   <div class="fp-progress">
-    <div class="progress-bar" id="fp-bar" onclick="seek(event)">
-      <div class="progress-fill" id="fp-fill"></div>
-      <div class="progress-thumb" id="fp-thumb" style="left:0%"></div>
+    <div class="prog-bar" id="fp-bar" onclick="seek(event)">
+      <div class="prog-fill" id="fp-fill"></div>
+      <div class="prog-thumb" id="fp-thumb-dot"></div>
     </div>
     <div class="time-row"><span id="cur-time">0:00</span><span id="tot-time">0:00</span></div>
   </div>
   <div class="fp-controls">
     <button class="fp-ctrl" id="fp-shuf" onclick="toggleShuffle()">🔀</button>
     <button class="fp-ctrl" onclick="prevTrack()">⏮</button>
-    <button class="fp-ctrl fp-play" id="fp-play" onclick="togglePlay()">▶️</button>
+    <button class="fp-play-btn" id="fp-play" onclick="togglePlay()">▶️</button>
     <button class="fp-ctrl" onclick="nextTrack()">⏭</button>
     <button class="fp-ctrl" id="fp-rep" onclick="toggleRepeat()">🔁</button>
   </div>
   <div class="fp-vol">
-    <span class="vol-icon">🔈</span>
+    <span style="font-size:16px;color:#6b6b6b">🔈</span>
     <div class="vol-bar" onclick="setVol(event)"><div class="vol-fill" id="vol-fill"></div></div>
-    <span class="vol-icon">🔊</span>
+    <span style="font-size:16px;color:#6b6b6b">🔊</span>
   </div>
 </div>
 
+<!-- YouTube Player -->
+<div id="yt-player"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-var playlists = [
-  {name:"צ'ילאוט",color:"#1a3a2a",tracks:[
-    {name:"Midnight Bloom",artist:"Luna Waves",dur:"3:42",bg:"#1DB954",e:"🌊"},
-    {name:"Soft Rain",artist:"Echo Valley",dur:"4:15",bg:"#059669",e:"🌧️"},
-    {name:"Golden Hour",artist:"Sunset Trio",dur:"3:58",bg:"#D97706",e:"🌅"},
-    {name:"Deep Blue",artist:"Cosmos Co.",dur:"5:02",bg:"#2563EB",e:"🌌"},
-    {name:"Floating",artist:"Air Dreams",dur:"4:30",bg:"#7C3AED",e:"☁️"},
-    {name:"Still Moment",artist:"Quiet Hours",dur:"3:11",bg:"#DC2626",e:"🕯️"}
-  ]},
-  {name:"רוק",color:"#2a1a1a",tracks:[
-    {name:"Thunder Road",artist:"Iron Storm",dur:"4:55",bg:"#DC2626",e:"⚡"},
-    {name:"Fire & Stone",artist:"The Boulders",dur:"3:44",bg:"#D97706",e:"🔥"},
-    {name:"Electric Feel",artist:"Amp Lords",dur:"5:10",bg:"#7C3AED",e:"🎸"},
-    {name:"Highway Drive",artist:"Road Kings",dur:"4:22",bg:"#1D4ED8",e:"🛣️"},
-    {name:"Last Stand",artist:"Iron Storm",dur:"6:01",bg:"#DC2626",e:"🎵"}
-  ]},
-  {name:"מועדפים",color:"#2a1a2a",tracks:[
-    {name:"Always You",artist:"Heart & Soul",dur:"3:30",bg:"#DC2626",e:"❤️"},
-    {name:"Dance With Me",artist:"Groove Station",dur:"4:05",bg:"#1DB954",e:"💃"},
-    {name:"City Lights",artist:"Neon Dreams",dur:"3:48",bg:"#2563EB",e:"🌃"},
-    {name:"Morning Coffee",artist:"Acoustic Days",dur:"3:22",bg:"#D97706",e:"☕"},
-    {name:"Late Night Talk",artist:"Softer Side",dur:"4:44",bg:"#7C3AED",e:"🌙"}
-  ]},
-  {name:"ג'אז",color:"#1a1a2a",tracks:[
-    {name:"Smooth Ride",artist:"Blue Note Trio",dur:"5:20",bg:"#1D4ED8",e:"🎷"},
-    {name:"Night Club",artist:"Jazz Collective",dur:"4:45",bg:"#7C3AED",e:"🥂"},
-    {name:"Piano Rain",artist:"Solo Keys",dur:"3:55",bg:"#059669",e:"🎹"},
-    {name:"Uptown Swing",artist:"Brass & Bass",dur:"4:10",bg:"#D97706",e:"🎺"}
-  ]}
-];
+var YT_API_KEY = 'AIzaSyD9iFRqSMAAcXhGO8Rc7fINQAKSKoZFkLI';
+var player = null;
+var ytReady = false;
+var results = [];
+var queue = [];
+var favorites = [];
+var curIdx = -1;
+var playing = false;
+var shuffle = false;
+var repeat = false;
+var liked = false;
+var elapsed = 0;
+var total = 0;
+var timer = null;
+var curView = 'search';
 
-var curPL=0,curTrack=0,playing=false,shuffle=false,repeat=false,liked=false;
-var elapsed=0,total=0,timer=null;
-
-function pd(d){var p=d.split(':');return parseInt(p[0])*60+parseInt(p[1]);}
-function ft(s){return Math.floor(s/60)+':'+(Math.floor(s%60)+'').padStart(2,'0');}
-
-function renderTabs(){
-  var h='';
-  for(var i=0;i<playlists.length;i++){
-    h+='<button class="tab'+(i===curPL?' active':'')+'" onclick="setPL('+i+',this)">'+playlists[i].name+'</button>';
-  }
-  document.getElementById('tabs').innerHTML=h;
-}
-
-function renderTracks(){
-  var tracks=playlists[curPL].tracks;
-  var h='';
-  for(var i=0;i<tracks.length;i++){
-    var t=tracks[i];
-    var active=i===curTrack?'active':'';
-    h+='<div class="track-item '+active+'" onclick="selectTrack('+i+')">';
-    h+='<div class="track-cover" style="background:'+t.bg+'">'+t.e+'</div>';
-    h+='<div class="track-info"><div class="track-name">'+t.name+'</div>';
-    h+='<div class="track-sub">'+t.artist+'</div></div>';
-    h+='<div class="track-dur">'+t.dur+'</div></div>';
-  }
-  document.getElementById('track-list').innerHTML=h;
-  document.getElementById('header').style.background='linear-gradient(180deg,'+playlists[curPL].color+' 0%,#121212 100%)';
-}
-
-function updateUI(){
-  var t=playlists[curPL].tracks[curTrack];
-  document.getElementById('mini-cover').textContent=t.e;
-  document.getElementById('mini-cover').style.background=t.bg;
-  document.getElementById('mini-name').textContent=t.name;
-  document.getElementById('mini-artist').textContent=t.artist;
-  document.getElementById('fp-cover').textContent=t.e;
-  document.getElementById('fp-cover').style.background=t.bg;
-  document.getElementById('fp-name').textContent=t.name;
-  document.getElementById('fp-artist').textContent=t.artist;
-  total=pd(t.dur);
-  document.getElementById('tot-time').textContent=t.dur;
-  setProgress(0);
-  document.getElementById('cur-time').textContent='0:00';
-  updatePlayBtn();
-}
-
-function setProgress(pct){
-  document.getElementById('mini-prog').style.width=pct+'%';
-  document.getElementById('fp-fill').style.width=pct+'%';
-  document.getElementById('fp-thumb').style.left=pct+'%';
-}
-
-function updatePlayBtn(){
-  var icon=playing?'⏸':'▶️';
-  document.getElementById('mini-play').textContent=icon;
-  document.getElementById('fp-play').textContent=icon;
-  document.getElementById('fp-cover').className='fp-cover'+(playing?' playing':'');
-}
-
-function selectTrack(i){
-  curTrack=i;elapsed=0;clearInterval(timer);
-  playing=true;renderTracks();updateUI();startTimer();
-}
-
-function togglePlay(){
-  playing=!playing;updatePlayBtn();
-  if(playing)startTimer();else clearInterval(timer);
-}
-
-function startTimer(){
-  clearInterval(timer);
-  timer=setInterval(function(){
-    if(!playing)return;
-    elapsed++;
-    if(elapsed>=total){
-      if(repeat){elapsed=0;}
-      else{nextTrack();return;}
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('yt-player', {
+    height: '1',
+    width: '1',
+    playerVars: { autoplay: 0, controls: 0, playsinline: 1, origin: window.location.origin },
+    events: {
+      onReady: function() { ytReady = true; },
+      onStateChange: function(e) {
+        if (e.data === YT.PlayerState.PLAYING) {
+          total = Math.floor(player.getDuration());
+          document.getElementById('tot-time').textContent = ft(total);
+          playing = true;
+          updatePlayBtn();
+          startTimer();
+        } else if (e.data === YT.PlayerState.PAUSED) {
+          playing = false;
+          updatePlayBtn();
+          clearInterval(timer);
+        } else if (e.data === YT.PlayerState.ENDED) {
+          if (repeat) { player.seekTo(0); player.playVideo(); }
+          else nextTrack();
+        }
+      }
     }
-    var pct=Math.round((elapsed/total)*100);
-    setProgress(pct);
-    document.getElementById('cur-time').textContent=ft(elapsed);
-  },1000);
+  });
 }
 
-function prevTrack(){
-  if(elapsed>3){elapsed=0;updateUI();if(playing)startTimer();return;}
-  var len=playlists[curPL].tracks.length;
-  curTrack=(curTrack-1+len)%len;
-  elapsed=0;clearInterval(timer);renderTracks();updateUI();if(playing)startTimer();
+function ft(s) {
+  s = Math.floor(s);
+  return Math.floor(s/60) + ':' + (s%60+'').padStart(2,'0');
 }
 
-function nextTrack(){
-  var len=playlists[curPL].tracks.length;
-  curTrack=shuffle?Math.floor(Math.random()*len):(curTrack+1)%len;
-  elapsed=0;clearInterval(timer);renderTracks();updateUI();if(playing)startTimer();
+function doSearch() {
+  var q = document.getElementById('search-input').value.trim();
+  if (!q) return;
+  showLoading();
+  var url = 'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=15&q=' + encodeURIComponent(q + ' audio') + '&key=' + YT_API_KEY;
+  fetch(url)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.error) { showError(data.error.message); return; }
+      results = (data.items || []).map(function(item) {
+        return {
+          id: item.id.videoId,
+          name: item.snippet.title,
+          channel: item.snippet.channelTitle,
+          thumb: item.snippet.thumbnails.medium ? item.snippet.thumbnails.medium.url : ''
+        };
+      });
+      renderResults();
+    })
+    .catch(function(e) { showError('שגיאת חיבור'); });
 }
 
-function toggleShuffle(){
-  shuffle=!shuffle;
-  document.getElementById('shuffle-btn').classList.toggle('active',shuffle);
-  document.getElementById('fp-shuf').classList.toggle('active',shuffle);
+function showLoading() {
+  document.getElementById('content').innerHTML = '<div class="loading"><div class="dot-loader"><span></span><span></span><span></span></div></div>';
 }
 
-function toggleRepeat(){
-  repeat=!repeat;
-  document.getElementById('repeat-btn').classList.toggle('active',repeat);
-  document.getElementById('fp-rep').classList.toggle('active',repeat);
+function showError(msg) {
+  document.getElementById('content').innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><div class="empty-text">' + msg + '</div></div>';
 }
 
-function toggleLike(){
-  liked=!liked;
-  document.getElementById('fp-heart').textContent=liked?'❤️':'🤍';
+function renderResults() {
+  if (!results.length) { showError('לא נמצאו תוצאות'); return; }
+  var h = '<div class="section-title">תוצאות חיפוש</div>';
+  results.forEach(function(t, i) {
+    h += '<div class="result-item' + (i===curIdx&&curView==='search'?' active':'') + '" onclick="playTrack(' + i + ',\'search\')">';
+    h += '<img class="result-thumb" src="' + t.thumb + '" alt="">';
+    h += '<div class="result-info"><div class="result-name">' + t.name + '</div>';
+    h += '<div class="result-ch">' + t.channel + '</div></div></div>';
+  });
+  document.getElementById('content').innerHTML = h;
 }
 
-function seek(e){
-  var bar=document.getElementById('fp-bar');
-  var rect=bar.getBoundingClientRect();
-  var pct=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
-  elapsed=Math.floor(pct*total);
-  setProgress(Math.round(pct*100));
-  document.getElementById('cur-time').textContent=ft(elapsed);
+function playTrack(idx, view) {
+  var list = view === 'favorites' ? favorites : (view === 'queue' ? queue : results);
+  if (!list[idx]) return;
+  curIdx = idx;
+  curView = view;
+  var t = list[idx];
+  playing = false;
+  clearInterval(timer);
+  elapsed = 0;
+  setProgress(0);
+  document.getElementById('cur-time').textContent = '0:00';
+  document.getElementById('tot-time').textContent = '0:00';
+  updateTrackUI(t);
+  if (ytReady && player) {
+    player.loadVideoById(t.id);
+  }
+  highlightActive();
 }
 
-function setVol(e){
-  var bar=e.currentTarget;
-  var rect=bar.getBoundingClientRect();
-  var pct=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
-  document.getElementById('vol-fill').style.width=Math.round(pct*100)+'%';
+function updateTrackUI(t) {
+  document.getElementById('mini-thumb').src = t.thumb;
+  document.getElementById('mini-name').textContent = t.name;
+  document.getElementById('mini-ch').textContent = t.channel;
+  document.getElementById('fp-thumb').src = t.thumb;
+  document.getElementById('fp-name').textContent = t.name;
+  document.getElementById('fp-ch').textContent = t.channel;
+  liked = favorites.some(function(f){return f.id===t.id;});
+  document.getElementById('fp-heart').textContent = liked ? '❤️' : '🤍';
 }
 
-function setPL(i,btn){
-  curPL=i;curTrack=0;elapsed=0;clearInterval(timer);playing=false;
-  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
-  btn.classList.add('active');
-  renderTracks();updateUI();
+function highlightActive() {
+  document.querySelectorAll('.result-item').forEach(function(el, i) {
+    el.classList.toggle('active', i === curIdx && curView !== 'favorites' && curView !== 'queue');
+  });
 }
 
-function openFP(){document.getElementById('full-player').classList.add('open');}
-function closeFP(){document.getElementById('full-player').classList.remove('open');}
+function togglePlay() {
+  if (!player || curIdx < 0) return;
+  if (playing) { player.pauseVideo(); }
+  else { player.playVideo(); }
+}
 
-var tsY=0;
-document.getElementById('full-player').addEventListener('touchstart',function(e){tsY=e.touches[0].clientY;},{passive:true});
-document.getElementById('full-player').addEventListener('touchend',function(e){if(e.changedTouches[0].clientY-tsY>80)closeFP();},{passive:true});
+function updatePlayBtn() {
+  var icon = playing ? '⏸' : '▶️';
+  document.getElementById('mini-play').textContent = icon;
+  document.getElementById('fp-play').textContent = icon;
+  var thumb = document.getElementById('fp-thumb');
+  if (playing) thumb.classList.add('playing'); else thumb.classList.remove('playing');
+}
 
-renderTabs();
-renderTracks();
-updateUI();
+function startTimer() {
+  clearInterval(timer);
+  timer = setInterval(function() {
+    if (!playing || !player) return;
+    try {
+      elapsed = Math.floor(player.getCurrentTime());
+      total = Math.floor(player.getDuration());
+      if (total > 0) {
+        var pct = Math.round((elapsed / total) * 100);
+        setProgress(pct);
+        document.getElementById('cur-time').textContent = ft(elapsed);
+        document.getElementById('tot-time').textContent = ft(total);
+      }
+    } catch(e) {}
+  }, 1000);
+}
+
+function setProgress(pct) {
+  document.getElementById('mini-prog').style.width = pct + '%';
+  document.getElementById('fp-fill').style.width = pct + '%';
+  document.getElementById('fp-thumb-dot').style.left = pct + '%';
+}
+
+function prevTrack() {
+  var list = curView === 'favorites' ? favorites : results;
+  if (!list.length) return;
+  var idx = shuffle ? Math.floor(Math.random()*list.length) : (curIdx - 1 + list.length) % list.length;
+  playTrack(idx, curView);
+}
+
+function nextTrack() {
+  var list = curView === 'favorites' ? favorites : results;
+  if (!list.length) return;
+  var idx = shuffle ? Math.floor(Math.random()*list.length) : (curIdx + 1) % list.length;
+  playTrack(idx, curView);
+}
+
+function seek(e) {
+  if (!player || total === 0) return;
+  var bar = document.getElementById('fp-bar');
+  var rect = bar.getBoundingClientRect();
+  var pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  player.seekTo(Math.floor(pct * total));
+  setProgress(Math.round(pct * 100));
+}
+
+function setVol(e) {
+  var bar = e.currentTarget;
+  var rect = bar.getBoundingClientRect();
+  var pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  document.getElementById('vol-fill').style.width = Math.round(pct*100) + '%';
+  if (player) player.setVolume(Math.round(pct*100));
+}
+
+function toggleShuffle() {
+  shuffle = !shuffle;
+  document.getElementById('fp-shuf').classList.toggle('active', shuffle);
+}
+
+function toggleRepeat() {
+  repeat = !repeat;
+  document.getElementById('fp-rep').classList.toggle('active', repeat);
+}
+
+function toggleLike() {
+  var list = curView === 'favorites' ? favorites : results;
+  if (!list[curIdx]) return;
+  var t = list[curIdx];
+  var fi = favorites.findIndex(function(f){return f.id===t.id;});
+  if (fi >= 0) { favorites.splice(fi, 1); liked = false; }
+  else { favorites.push(t); liked = true; }
+  document.getElementById('fp-heart').textContent = liked ? '❤️' : '🤍';
+}
+
+function showSearch() {
+  curView = 'search';
+  document.querySelectorAll('.nav-item').forEach(function(n,i){n.classList.toggle('active',i===0);});
+  if (results.length) renderResults(); else {
+    document.getElementById('content').innerHTML = '<div class="empty-state"><div class="empty-icon">🎶</div><div class="empty-text">חפש שיר כדי להתחיל</div></div>';
+  }
+}
+
+function showQueue() {
+  curView = 'queue';
+  document.querySelectorAll('.nav-item').forEach(function(n,i){n.classList.toggle('active',i===1);});
+  var h = '<div class="section-title">תור הבא</div><div class="queue-section">';
+  if (!results.length) { h += '<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">אין שירים בתור</div></div>'; }
+  else {
+    results.forEach(function(t, i) {
+      if (i === curIdx) return;
+      h += '<div class="result-item" onclick="playTrack(' + i + ',\'search\')">';
+      h += '<img class="result-thumb" src="' + t.thumb + '" alt="">';
+      h += '<div class="result-info"><div class="result-name">' + t.name + '</div>';
+      h += '<div class="result-ch">' + t.channel + '</div></div></div>';
+    });
+  }
+  h += '</div>';
+  document.getElementById('content').innerHTML = h;
+}
+
+function showFavorites() {
+  curView = 'favorites';
+  document.querySelectorAll('.nav-item').forEach(function(n,i){n.classList.toggle('active',i===2);});
+  var h = '<div class="section-title">המועדפים שלי ❤️</div><div class="queue-section">';
+  if (!favorites.length) { h += '<div class="empty-state"><div class="empty-icon">❤️</div><div class="empty-text">לחץ ❤️ על שיר כדי לשמור אותו</div></div>'; }
+  else {
+    favorites.forEach(function(t, i) {
+      h += '<div class="result-item" onclick="playTrack(' + i + ',\'favorites\')">';
+      h += '<img class="result-thumb" src="' + t.thumb + '" alt="">';
+      h += '<div class="result-info"><div class="result-name">' + t.name + '</div>';
+      h += '<div class="result-ch">' + t.channel + '</div></div></div>';
+    });
+  }
+  h += '</div>';
+  document.getElementById('content').innerHTML = h;
+}
+
+function openFP() { document.getElementById('full-player').classList.add('open'); }
+function closeFP() { document.getElementById('full-player').classList.remove('open'); }
+
+var tsY = 0;
+document.getElementById('full-player').addEventListener('touchstart', function(e){tsY=e.touches[0].clientY;},{passive:true});
+document.getElementById('full-player').addEventListener('touchend', function(e){if(e.changedTouches[0].clientY-tsY>80)closeFP();},{passive:true});
 </script>
 </body>
 </html>
